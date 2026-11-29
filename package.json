@@ -1,0 +1,12 @@
+{
+  "name": "practica-entrega-continua",
+  "version": "1.0.0",
+  "description": "App Web Hola Mundo para la Practica de Entrega Continua con Docker Hub",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
