@@ -1,25 +1,34 @@
-# Práctica: Entrega Continua con Docker Hub
+# Práctica: Entrega Continua con GitHub Actions, Docker Hub y Render
 
 **Estudiante:** Sebastián Peguero  
 **Matrícula:** 2025-1172  
 **Materia:** Electiva II (DevOps)  
 **Institución:** Instituto Tecnológico de Las Américas (ITLA)  
-**Repositorio en Docker Hub:** [sebaspeguero/hola-mundo-devops](https://hub.docker.com/r/sebaspeguero/hola-mundo-devops)  
+
+---
+
+## 🔗 Enlaces del Proyecto (Ciclo Completo DevOps)
+
+* **Repositorio GitHub:** [https://github.com/SebasPeguero/practica-entrega-continua](https://github.com/SebasPeguero/practica-entrega-continua)
+* **Imagen en Docker Hub:** [https://hub.docker.com/r/sebaspeguero/hola-mundo-devops](https://hub.docker.com/r/sebaspeguero/hola-mundo-devops)
+* **Aplicación en Producción (Render):** [https://hola-mundo-devops-latest-b9vq.onrender.com](https://hola-mundo-devops-latest-b9vq.onrender.com)
 
 ---
 
 ## 🎯 Objetivo de la Práctica
-Completar el ciclo de DevOps aplicando los principios de **Entrega Continua (Continuous Delivery)**:
-1. Desarrollar una aplicación web Hola Mundo.
-2. Contenerizar la aplicación mediante un archivo `Dockerfile`.
-3. Construir la imagen de Docker localmente.
-4. Publicar la imagen del contenedor en el registro público oficial de **Docker Hub**.
+Automatizar el ciclo completo de **Integración Continua y Entrega Continua (CI/CD)** utilizando **GitHub Actions**:
+1. Al realizar un `push` en la rama `main`, GitHub Actions construye automáticamente la imagen Docker desde el `Dockerfile`.
+2. Sube la nueva imagen a **Docker Hub** (`sebaspeguero/hola-mundo-devops:latest` y tag del commit SHA) autenticándose con token seguro.
+3. Dispara automáticamente el despliegue a producción en **Render.com** a través de su API REST oficial (`POST /v1/services/{serviceId}/deploys`).
 
 ---
 
 ## 📁 Estructura del Proyecto
 ```text
 practica-entrega-continua/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml  # Pipeline de GitHub Actions (Docker Hub + Render)
 ├── server.js          # Aplicación web en Node.js + Express
 ├── package.json       # Definición de dependencias y scripts
 ├── Dockerfile         # Instrucciones de empaquetado del contenedor
@@ -29,36 +38,26 @@ practica-entrega-continua/
 
 ---
 
-## 🚀 Comandos de Ejecución
+## 🔐 Secrets Configurados en GitHub Actions
+Para mantener la seguridad sin exponer credenciales en el código fuente, se configuraron los siguientes **Repository Secrets**:
+* `DOCKERHUB_USERNAME`: Usuario de Docker Hub (`sebaspeguero`).
+* `DOCKERHUB_TOKEN`: Personal Access Token (PAT) de Docker Hub.
+* `RENDER_API_KEY`: API Key de Render.com para despliegues automáticos.
+* `RENDER_SERVICE_ID`: Identificador del Web Service en Render.
 
-### 1. Construir la imagen de Docker localmente:
+---
+
+## 🚀 Comandos de Ejecución Local
+
+### 1. Construir y ejecutar localmente con Docker:
 ```bash
 docker build -t sebaspeguero/hola-mundo-devops:latest .
+docker run -d -p 3000:3000 --name hola-mundo sebaspeguero/hola-mundo-devops:latest
 ```
+Acceder en el navegador a: `http://localhost:3000` (o verificar salud en `http://localhost:3000/health`).
 
-### 2. Probar el contenedor localmente:
-```bash
-docker run -d -p 3000:3000 --name test-hola-mundo sebaspeguero/hola-mundo-devops:latest
-```
-Acceder a la aplicación desde el navegador en: `http://localhost:3000`
-
-### 3. Autenticarse en Docker Hub:
-```bash
-docker login -u sebaspeguero
-```
-
-### 4. Subir la imagen a Docker Hub:
-```bash
-docker push sebaspeguero/hola-mundo-devops:latest
-```
-
-### 5. Descargar y probar la imagen pública desde cualquier máquina:
+### 2. Descargar la imagen publicada desde Docker Hub:
 ```bash
 docker pull sebaspeguero/hola-mundo-devops:latest
 docker run -d -p 3000:3000 sebaspeguero/hola-mundo-devops:latest
 ```
-
----
-
-## 🔗 Enlace de Entrega en Docker Hub
-👉 **https://hub.docker.com/r/sebaspeguero/hola-mundo-devops**

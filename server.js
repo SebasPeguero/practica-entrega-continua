@@ -124,13 +124,13 @@ app.get('/', (req, res) => {
 </head>
 <body>
   <div class="card">
-    <div class="badge">🐳 Docker Hub Continuous Delivery</div>
+    <div class="badge">🐳 CI/CD: GitHub Actions ➔ Docker Hub ➔ Render</div>
     <h1>¡Hola Mundo! 👋</h1>
-    <p class="subtitle">Aplicación web desplegada dentro de un contenedor Docker en el marco de la práctica de Entrega Continua.</p>
+    <p class="subtitle">Aplicación web desplegada automáticamente a producción mediante GitHub Actions, Docker Hub y Render.com.</p>
 
     <div class="status-box">
       <div class="status-dot"></div>
-      <div class="status-text">Contenedor ejecutándose correctamente en producción</div>
+      <div class="status-text">Pipeline CI/CD activo · Desplegado automáticamente en Render</div>
     </div>
 
     <div class="info-grid">
@@ -161,7 +161,7 @@ app.get('/', (req, res) => {
     </div>
 
     <div class="footer">
-      <span>Ciclo Completo de DevOps</span>
+      <span>Ciclo Completo de DevOps · CI/CD v2.0</span>
       <span>Fecha: 2026</span>
     </div>
   </div>
@@ -172,6 +172,8 @@ app.get('/', (req, res) => {
 app.get('/health', (req, res) => {
   res.json({
     status: 'healthy',
+    version: '2.0.0',
+    pipeline: 'GitHub Actions -> Docker Hub -> Render',
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
     app: 'hola-mundo-devops',
